@@ -1,0 +1,12 @@
+# VRCQ 外置配置文件：修改后保存，重新运行 start.bat 即可生效，无需重新打包。
+
+# 服务端口，默认 9091；如被占用可改成其他端口
+server:
+  port: 9091
+
+spring:
+  application:
+    name: VRCQ
+  jackson:
+    date-format: yyyy-MM-dd HH:mm:ss
+    time-zone: GMT+8

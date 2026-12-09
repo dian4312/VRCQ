@@ -1,0 +1,41 @@
+VRCQ 群消息推送控制台 - 使用说明
+================================================
+
+一、运行（无需安装 Java）
+  1. 解压整个 VRCQ 文件夹到任意目录（路径建议不要含中文和空格）；
+  2. 双击 start.bat；
+  3. 启动完成后浏览器会自动打开 http://localhost:9091/
+     （若未自动打开，手动在浏览器输入该地址即可）；
+  4. 停止服务：关闭 start.bat 的黑色窗口，或双击 stop.bat。
+
+二、修改配置
+  config\application.yml 为外置配置，改完保存后重启 start.bat 即生效：
+    server.port      服务端口，默认 9091
+
+  VRChat 群组 ID 在页面中填写，并会缓存到本地，下次自动回填。
+
+三、目录说明
+  start.bat        启动脚本
+  stop.bat         停止脚本（按 VRCQ.jar 进程结束）
+  清空缓存.bat     清空本地缓存（会话 Cookie 与机器人配置）
+  VRCQ.jar         Spring Boot 应用（后端接口 + 前端页面）
+  jre\             自带 Java 8 运行环境（Amazon Corretto 8，OpenJDK 发行版）
+  config\          外置配置目录
+  cache\           运行时自动生成的本地缓存目录（会话 Cookie、机器人配置）
+
+  说明：登录成功后会话 Cookie 会缓存到 cache 目录，刷新或重开页面时自动复用，
+        无需重复输入二次验证码，Cookie 过期后需重新登录。QQ 机器人 AppID/AppSecret、
+        群 OpenID、VRChat 群组 ID 也会一并缓存，避免每次重新填写。
+        如需彻底清除这些信息，双击 清空缓存.bat 即可。
+
+四、常见问题
+  1. 端口 9091 被占用：
+     - 如果服务已在运行，直接访问 http://localhost:9091/ 即可；
+     - 否则修改 config\application.yml 中的 server.port，重启即可。
+  2. 提示“未检测到可用的 Java 运行环境”：
+     说明 jre 目录缺失（解压不完整），请重新完整解压；
+     或自行安装 Java 8+ 并设置 JAVA_HOME。
+  3. 杀毒软件拦截：
+     bat 调用 java 启动服务属正常行为，如被拦截请放行本目录。
+  4. 防火墙提示：
+     仅本机访问时，选择“取消/仅专用网络”即可；需要局域网访问时放行。
